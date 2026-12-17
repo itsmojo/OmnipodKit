@@ -8,6 +8,12 @@
 import CryptoKit
 import Foundation
 
+#if TREAT_SIMULATOR_AS_GENUINE_ENABLED
+var treatSimulatorAsGenuine = true
+#else
+var treatSimulatorAsGenuine = false
+#endif
+
 /// Whether the pod on the other end of a pairing is a genuine Insulet pod, the
 /// LoopKit/pod development simulator, or could not be placed.
 ///
@@ -78,6 +84,9 @@ enum O5PodIdentity {
         }
         if let simulatorKey = O5CertificateStore.extractP256PublicKey(fromDERCert: simulatorAnchorCertificate),
            signed.isSigned(byPublicKey: simulatorKey) {
+            if treatSimulatorAsGenuine {
+                return .genuine
+            }
             return .simulated
         }
         return .unverified

@@ -268,7 +268,6 @@ class BlePodComms: PodComms {
             ltk: ltk,
             bleIdentifier: manager.peripheral.identifier.uuidString,
             signingKey: signingKey,
-            podAuthenticity: versionResponse.podType.isO5 ? response.podAuthenticity : nil,
         )
         // Pairing established this connection's session.
         needsSessionEstablishment = false
